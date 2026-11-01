@@ -39,9 +39,9 @@ index 93bcc8b9521..1a3cbf127f2 100644
 +        NtUnmapViewOfSection(GetCurrentProcess(), info);
 +        return 0;
 +    }
-     case WM_WINE_SETPIXELFORMAT:
-         set_window_pixel_format( hwnd, wparam, lparam );
-         return 0;
+     case WM_WINE_SWAPCHAIN_CREATE:
+         return create_opengl_swapchain( hwnd, (HWND)wparam );
+     case WM_WINE_SWAPCHAIN_PRESENT:
 diff --git a/dlls/win32u/opengl.c b/dlls/win32u/opengl.c
 index d2212fdcc81..b185d1c7fbd 100644
 --- a/dlls/win32u/opengl.c

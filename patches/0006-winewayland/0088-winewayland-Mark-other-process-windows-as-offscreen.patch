@@ -34,27 +34,21 @@ index b41d51a9d92..14c43a3dbe1 100644
  static void wayland_client_surface_update(struct client_surface *client)
  {
      struct wayland_client_surface *surface = impl_from_client_surface(client);
-@@ -1514,14 +1528,16 @@ static void wayland_client_surface_update(struct client_surface *client)
-     BOOL visible = FALSE;
+@@ -1514,9 +1528,11 @@ static void wayland_client_surface_update(struct client_surface *client)
  
      TRACE("%s\n", debugstr_client_surface(client));
--    if (toplevel) visible = is_client_visible(hwnd);
--    if (!(data = wayland_win_data_get(hwnd))) return;
  
--    if (toplevel && visible)
+-    if (toplevel) visible = is_client_visible(hwnd);
 +    wayland_client_surface_update_offscreen(surface);
 +
 +    if (toplevel) visible = !client->offscreen && is_client_visible(hwnd);
-+
-+    if (!(data = wayland_win_data_get(hwnd))) return;
+ 
+-    if (toplevel && visible)
 +    if (visible)
          wayland_client_surface_attach(surface, toplevel, &client->monitor_rect);
      else
          wayland_client_surface_attach(surface, NULL, NULL);
--
-     wayland_win_data_release(data);
- }
- 
+
 @@ -1616,6 +1632,8 @@ static void wayland_client_surface_present(struct client_surface *client, HDC hd
      struct wayland_win_data *data;
      BOOL expose = FALSE;

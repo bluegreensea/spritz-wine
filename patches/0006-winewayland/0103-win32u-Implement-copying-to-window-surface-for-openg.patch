@@ -54,7 +54,7 @@ index 8073e92c7d9..d2212fdcc81 100644
 +
  static BOOL opengl_drawable_swap( struct opengl_drawable *drawable )
  {
-     if (!is_client_surface_window( drawable->client, 0 )) return FALSE;
+     if (get_client_surface_window( drawable->client ) == NULL) return FALSE;
      client_surface_update( drawable->client );
 +    if (drawable->client->offscreen && !user_driver->dc_funcs.pPutImage)
 +        opengl_update_toplevel_contents( drawable );

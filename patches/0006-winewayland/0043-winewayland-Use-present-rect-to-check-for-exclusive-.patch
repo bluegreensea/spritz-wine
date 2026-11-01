@@ -31,9 +31,9 @@ index e15a825cc3e..d9757ccb083 100644
      BOOL visible = FALSE;
  
      TRACE("%s\n", debugstr_client_surface(client));
--    if(toplevel) visible = NtUserIsWindowVisible(hwnd);
+ 
+-    if (toplevel) visible = NtUserIsWindowVisible(hwnd);
 +    if (toplevel) visible = is_client_visible(hwnd);
-     if (!(data = wayland_win_data_get(hwnd))) return;
  
      if (toplevel && visible)
 @@ -1514,17 +1520,21 @@ static const struct wl_buffer_listener dummy_buffer_listener =
