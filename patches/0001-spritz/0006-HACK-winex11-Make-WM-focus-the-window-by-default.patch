@@ -12,10 +12,10 @@ diff --git a/dlls/winex11.drv/x11drv_main.c b/dlls/winex11.drv/x11drv_main.c
 index b14d4d1af6a..82bc85bcb41 100644
 --- a/dlls/winex11.drv/x11drv_main.c
 +++ b/dlls/winex11.drv/x11drv_main.c
-@@ -68,7 +68,7 @@ BOOL usexvidmode = TRUE;
+@@ -68,7 +68,7 @@ Window root_window;
+ BOOL usexvidmode = TRUE;
  BOOL usexrandr = TRUE;
  BOOL usexcomposite = TRUE;
- BOOL use_egl = TRUE;
 -BOOL use_take_focus = TRUE;
 +BOOL use_take_focus = FALSE;
  BOOL use_primary_selection = FALSE;
